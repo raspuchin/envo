@@ -4,7 +4,7 @@ import logging
 
 import typer
 
-from envo import get_parsed_envs, set_env
+from envo.envs import get_parsed_envs, set_env
 from envo.exceptions import EnvironmentNotFoundError
 from envo.initialize_shell import InitalizeShell
 
