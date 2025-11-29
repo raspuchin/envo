@@ -1,6 +1,6 @@
 [project]
-name = "env-switcher"
-version = "0.1.0"
+name = "envo"
+dynamic = ["version"]
 description = "Add your description here"
 readme = "README.md"
 authors = [
@@ -11,9 +11,15 @@ dependencies = [
     "typer>=0.20.0",
 ]
 
+[project.scripts]
+envo = "envo.cli:main"
+
 [build-system]
-requires = ["uv_build>=0.8.4,<0.9.0"]
-build-backend = "uv_build"
+requires = ["hatchling >= 1.26"]
+build-backend = "hatchling.build"
+
+[tool.hatch.version]
+path = "src/envo/__init__.py"
 
 [dependency-groups]
 dev = [

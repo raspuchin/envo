@@ -3,7 +3,7 @@
 import tomllib
 from pathlib import Path
 
-from env_switcher.exceptions import IncorrectFileTypeError, InvalidEnvironmentError
+from envo.exceptions import IncorrectFileTypeError, InvalidEnvironmentError
 
 
 # only toml for now, expand to yaml, json and unknown formats too

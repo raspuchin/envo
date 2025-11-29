@@ -4,17 +4,21 @@ import logging
 
 from rich.logging import RichHandler
 
-from env_switcher.envs import get_parsed_envs, set_env
-from env_switcher.exceptions import EnvironmentNotFoundError, InvalidEnvironmentError
-from env_switcher.parser import TOMLParser
+from envo import cli
+from envo.envs import get_parsed_envs, set_env
+from envo.exceptions import EnvironmentNotFoundError, InvalidEnvironmentError
+from envo.parser import TOMLParser
 
 __all__ = [
     "EnvironmentNotFoundError",
     "InvalidEnvironmentError",
     "TOMLParser",
+    "cli",
     "get_parsed_envs",
     "set_env",
 ]
+
+__version__ = "0.1.0"
 
 
 logging.basicConfig(level="NOTSET", handlers=[RichHandler()])

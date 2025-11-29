@@ -32,7 +32,20 @@ class InvalidEnvironmentError(Exception):
 class EnvironmentNotFoundError(Exception):
     """When a given environment is not found."""
 
-    def __init__(self, env_name: str, available_environments: str) -> None:
+    def __init__(self, env_name: str, available_environments: dict) -> None:
         """Init of the class."""
-        message = f"Environment {env_name} not found in the list of environments {available_environments}"
+        message = (
+            f"Environment {env_name} not found in the list of environments {','.join(available_environments.keys())}"
+        )
         super().__init__(message)
+
+
+class ShellNotFoundError(Exception):
+    """In case we cannot determine the shell of the os."""
+
+    message = """Could not determine shell of the operating system.
+                 Only base, fish and zsh are supported for now."""
+
+    def __init__(self) -> None:
+        """Init for the class."""
+        super().__init__(self.message)

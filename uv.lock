@@ -42,8 +42,7 @@ wheels = [
 ]
 
 [[package]]
-name = "env-switcher"
-version = "0.1.0"
+name = "envo"
 source = { editable = "." }
 dependencies = [
     { name = "typer" },

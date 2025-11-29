@@ -2,11 +2,12 @@
 
 import logging
 import os
+import shlex
 from pathlib import Path
 
-from env_switcher.constants import DEFAULT_ENV_DIRECTORY, ENV_DIRECTORY_OVERRIDE
-from env_switcher.exceptions import EnvironmentDirectoryIsAFileError, EnvironmentNotFoundError
-from env_switcher.parser import TOMLParser
+from envo.constants import DEFAULT_ENV_DIRECTORY, ENV_DIRECTORY_OVERRIDE
+from envo.exceptions import EnvironmentDirectoryIsAFileError, EnvironmentNotFoundError
+from envo.parser import TOMLParser
 
 logger = logging.getLogger(__name__)
 
@@ -43,12 +44,15 @@ def get_parsed_envs() -> dict[str, dict]:
     return envs
 
 
-def set_env(env_name: str) -> None:
+def set_env(env_name: str) -> str:
     """Set the environment with the given name."""
     envs = get_parsed_envs()
 
     if env_name not in envs:
-        raise EnvironmentNotFoundError(env_name=env_name, available_environments=str(envs.keys()))
+        raise EnvironmentNotFoundError(env_name=env_name, available_environments=envs)
 
+    command = ""
     for key, val in envs[env_name].items():
-        os.environ[key] = val
+        command += f"export {key}={shlex.quote(val)}\n"
+
+    return command
