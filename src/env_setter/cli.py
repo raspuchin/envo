@@ -4,9 +4,9 @@ import logging
 
 import typer
 
-from envo.envs import get_parsed_envs, set_env
-from envo.exceptions import EnvironmentNotFoundError
-from envo.initialize_shell import InitalizeShell
+from env_setter.envs import get_parsed_envs, set_env
+from env_setter.exceptions import EnvironmentNotFoundError
+from env_setter.initialize_shell import InitalizeShell
 
 app = typer.Typer()
 logger = logging.getLogger(__name__)

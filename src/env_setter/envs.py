@@ -5,9 +5,9 @@ import os
 import shlex
 from pathlib import Path
 
-from envo.constants import DEFAULT_ENV_DIRECTORY, ENV_DIRECTORY_OVERRIDE
-from envo.exceptions import EnvironmentDirectoryIsAFileError, EnvironmentNotFoundError
-from envo.parser import TOMLParser
+from env_setter.constants import DEFAULT_ENV_DIRECTORY, ENV_DIRECTORY_OVERRIDE
+from env_setter.exceptions import EnvironmentDirectoryIsAFileError, EnvironmentNotFoundError
+from env_setter.parser import TOMLParser
 
 logger = logging.getLogger(__name__)
 

@@ -30,14 +30,14 @@ Issues = "https://github.com/raspuchin/envo/issues"
 
 
 [project.scripts]
-envo = "envo.cli:main"
+envo = "env_setter.cli:main"
 
 [build-system]
 requires = ["hatchling >= 1.26"]
 build-backend = "hatchling.build"
 
 [tool.hatch.version]
-path = "src/envo/__init__.py"
+path = "src/env_setter/__init__.py"
 
 [dependency-groups]
 dev = [

@@ -5,7 +5,7 @@ import os
 from pathlib import Path
 from typing import ClassVar
 
-from envo.exceptions import ShellNotFoundError
+from env_setter.exceptions import ShellNotFoundError
 
 logger = logging.getLogger(__name__)
 

@@ -1,6 +1,6 @@
-# Envo
+# Env Setter
 
-Envo is a cli package meant to make switching environments simple and easy.
+Env Setter is a cli package meant to make switching environments simple and easy.
 
 It should just work, but is definitely completely untested.
 
@@ -30,12 +30,12 @@ envo-set preprod # sets the same environment variables
 <some-command> $INSTANCE_URL -H "Authorization: $API_KEY" # same but different instance
 ```
 
-## Installing envo
+## Installing env-setter
 
 Use [pipx](https://github.com/pypa/pipx) to install pipx on your machine.
 
 ```bash
-pipx install envo
+pipx install env-setter
 
 envo init
 ```
