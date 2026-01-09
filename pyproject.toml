@@ -1,5 +1,6 @@
 [project]
-name = "envo"
+# package name is env-setter for pypi reasons, maybe change it in cli?
+name = "env-setter"
 dynamic = ["version"]
 description = "Easily switch between multiple environment variables with the same name."
 license = "Apache-2.0"
